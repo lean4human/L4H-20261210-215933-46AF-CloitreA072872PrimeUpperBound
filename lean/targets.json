@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-215933-46AF-CloitreA072872PrimeUpperBound",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For a positive integer $n$, let $a(n)$ be the least positive integer $k$ such that $n\\mid 2^k-k$. Let $p_n$ be the $n$th prime, with $p_1=2$. Does the following inequality hold?\n$$a(n)<p_n\\qquad\\text{for every integer }n>47.$$",
+          "title": "Cloitre’s prime upper-bound conjecture for OEIS A072872",
+          "value": "The conjecture compares the least exponent in a divisibility condition with the prime of the same index. The refutation gives a concrete index at which that least exponent exceeds the proposed upper bound."
+        },
+        "zh": {
+          "statement": "对正整数 $n$，令 $a(n)$ 为满足 $n\\mid 2^k-k$ 的最小正整数 $k$。令 $p_n$ 为第 $n$ 个素数，其中 $p_1=2$。下列不等式是否成立？\n$$\\text{对每个整数 }n>47,\\quad a(n)<p_n.$$",
+          "title": "Cloitre 关于 OEIS A072872 的素数上界猜想",
+          "value": "该猜想把满足整除条件的最小正指数与同一下标的素数比较。反例给出了一个具体下标，在该处最小正指数超过所猜测的上界。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Benoit Cloitre"
+        ],
+        "locator": "OEIS A072872, Comments, July 28, 2002. See the sequence name for the definition.",
+        "path": "README.md",
+        "prior_credit": "Benoit Cloitre posed the original conjecture in OEIS A072872. Trureturing Blueprint, Theorem 1.3, records the formal refutation.",
+        "revision": "b84fe8434cd06e09bd3853739c5f2e98c1645a2c",
+        "sha256": "508e6519a93cee39d9c0eb04bcde51a67a5867c7c44f887a691b3e988cb4dfc4"
+      },
+      "state": "preparing",
+      "target_digest": "90222d6376800bd988c7517b506dc86d1dc367d07ed76fb4614ce13db99f3ff0"
+    }
+  }
 }
