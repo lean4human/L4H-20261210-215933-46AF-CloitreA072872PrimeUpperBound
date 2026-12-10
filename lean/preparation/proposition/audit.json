@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Zero is excluded as a candidate even when it would satisfy divisibility. The declared convention for an empty eligible set gives zero.",
+      "clause": "least-positive-witness",
+      "conclusion": "The expression is the sequence value used as the left side of the proposed bound. Natural subtraction agrees with integer subtraction here because two to a natural exponent is at least that exponent.",
+      "definitions": "The source sequence name selects the least positive exponent whose power of two minus that exponent is divisible by the index. In Lean the natural infimum selects this least member whenever the set is inhabited.",
+      "dependencies": "The construction uses natural numbers, exponentiation, divisibility and the natural-number infimum supplied by Mathlib.",
+      "hypotheses": "Membership requires a strictly positive exponent and divisibility by the same index n that occurs in the universal proposition.",
+      "nonvacuity": "At index 6298 the registered endpoint certificate supplies an eligible positive exponent and the minimality certificate identifies its least value as 77742.",
+      "quantifiers": "At each natural index above forty-seven, the infimum ranges over all natural exponents satisfying the two membership conditions.",
+      "scope_and_credit": "The defining sentence is from Cloitre’s OEIS A072872 sequence name. Trureturing Definition 1.1 formalizes the same witness set and discloses the empty-set convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first prime fixes the indexing convention, although the first index used by the actual bound is forty-eight.",
+      "clause": "one-based-prime",
+      "conclusion": "The comparator is the nth prime, with the first prime equal to two, as defined in the English and Chinese statements.",
+      "definitions": "Nat.nth Nat.Prime enumerates primes from zero, so subtracting one from the positive index selects the one-based prime used in the source.",
+      "dependencies": "Mathlib.Data.Nat.Prime.Nth supplies the enumeration of natural primes used in Target.lean.",
+      "hypotheses": "The universal index exceeds forty-seven, which makes its predecessor an ordinary natural subtraction without truncation.",
+      "nonvacuity": "At the registered index 6298 the certificate states that the prime at zero-based index 6297 is 62753.",
+      "quantifiers": "For every allowed index n, exactly the prime of that index is selected by the right side of the bound.",
+      "scope_and_credit": "OEIS A072872 Comments use prime(n) with Offset 1,2. Trureturing Definition 1.2 records the same one-based interpretation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Index forty-seven is outside the claim and forty-eight is inside. Equality of the two values already falsifies strict inequality.",
+      "clause": "universal-strict-bound",
+      "conclusion": "The frozen target asserts the strict inequality in the original direction, comparing the sequence value below the corresponding prime for every allowed index.",
+      "definitions": "The two expressions are the least positive witness under the stated infimum convention and the prime sharing its one-based index.",
+      "dependencies": "The proposition is expressed entirely using imported Mathlib operations. Its declaration does not assume the upstream refutation or any prime bound.",
+      "hypotheses": "The only outer condition is that the natural index strictly exceeds forty-seven. Positivity of k is internal to the witness set.",
+      "nonvacuity": "Index 6298 lies in the quantified domain. The fixed upstream theorem exhibits the actual values 77742 and 62753 at this index, furnishing a counterexample.",
+      "quantifiers": "The source wording if n exceeds forty-seven is universal over all such indices. The Lean forall quantifier and implication retain this domain.",
+      "scope_and_credit": "Cloitre posed the universal conjecture in OEIS A072872 Comments. Blueprint Theorem 1.3 resolves it by refutation and credits the original entry.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty witness set would contribute zero in Lean, so universal existence remains a separate question. The registered refutation uses an inhabited witness set.",
+      "clause": "natural-infimum-convention",
+      "conclusion": "The conjectured comparison applies to the totalized sequence expression. At any index with a witness it is precisely the comparison of the source-defined least positive exponent and the prime.",
+      "definitions": "In the natural numbers an inhabited set has its least member as its infimum. The empty set has natural infimum zero under the convention stated in the frozen assumptions.",
+      "dependencies": "Natural-number infimum and least-member properties in Mathlib underlie the convention. The fixed upstream definition a uses the identical set.",
+      "hypotheses": "The target includes no global assertion of existence of a positive witness at every index. The text explicitly discloses this formal convention.",
+      "nonvacuity": "The proof at index 6298 explicitly certifies membership of exponent 77742 and excludes all earlier positive exponents, avoiding any dependence on the empty-set value.",
+      "quantifiers": "The natural infimum is evaluated for each permitted index, over the complete set of positive witnesses for that index.",
+      "scope_and_credit": "The convention is an explicit formalization choice stated in the frozen README and Blueprint Definition 1.1. Cloitre’s source credits the sequence definition and the strict prime bound.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "a9c757da8a843453cd29484bb09e3cbaeb943e8395059a12584d9d011f4e6fc7",
+  "repository": "lean4human/L4H-20261210-215933-46AF-CloitreA072872PrimeUpperBound",
+  "reviewer_operation": "site-review-K8MPZ99d5pHB8DmshSbYgjDdXijQmQ1pXbIlH0KqyVY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The source sequence name, Offset 1,2, Author and conjecture sentence in Comments jointly establish the entire recorded bound and its attribution. The manuscript preserves the witness definition, positive exponent, one-based prime, universal domain greater than forty-seven and strict direction. The natural infimum convention is expressly disclosed. The source also states the power-of-two identity and links neighboring sequences, with no further independently posed conjecture in this entry. The fixed Blueprint resolution and Lean declaration cover exactly this bound by a counterexample with an inhabited witness set.",
+  "source_digest": "508e6519a93cee39d9c0eb04bcde51a67a5867c7c44f887a691b3e988cb4dfc4",
+  "target_id": "proposition"
+}
