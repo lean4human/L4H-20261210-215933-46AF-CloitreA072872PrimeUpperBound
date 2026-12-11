@@ -24,6 +24,30 @@
           "value": "该猜想把满足整除条件的最小正指数与同一下标的素数比较。反例给出了一个具体下标，在该处最小正指数超过所猜测的上界。"
         }
       },
+      "review": {
+        "boundary_cases": "Forty-seven is excluded and forty-eight is included. The eligible exponent set excludes zero, the empty infimum is zero by convention and the strict bound excludes equality.",
+        "correspondence": {
+          "conclusion": "The proposition states the original strict upper bound universally and the known upstream result establishes its negation.",
+          "correspondence": "The complete body of the freeze agrees with the fixed upstream claim after unfolding the sequence definition. Natural subtraction has the ordinary difference value since two to a natural exponent is at least that exponent.",
+          "definitions": "The frozen target uses the infimum of positive natural exponents with the identical divisibility test, and the prime enumeration shifted from zero-based to one-based indexing.",
+          "hypotheses": "The index is a natural number greater than forty-seven, and eligible exponents are strictly positive natural numbers.",
+          "reviewer": "site-review-K8MPZ99d5pHB8DmshSbYgjDdXijQmQ1pXbIlH0KqyVY",
+          "scope": "The scope covers the original A072872 bound. The power-of-two identity is a separate declarative comment. The neighboring sequence definitions and a general existence claim are outside the recorded conjecture.",
+          "source_statement": "OEIS A072872 sequence name defines the least positive exponent satisfying the specified divisibility. In Comments Cloitre conjectures that its value at every index above forty-seven is strictly less than the corresponding prime."
+        },
+        "dependencies": "The frozen proposition imports Mathlib natural modular arithmetic, prime enumeration and prime norm-number support. The disproof is separately recorded at the fixed Trureturing revision and awaits topic CI.",
+        "domains": "Indices and exponents are natural numbers, and the outer guard ensures that every admissible index is positive. The right-hand prime enumeration is one-based after the shift.",
+        "evidence": {
+          "audit_sha256": "fee34cf5967e325be34de26ef881a69f72acd5e5b3f3ecbe6dc34ceec1cf7ef8",
+          "owner_pull_request": 1,
+          "proposal_sha256": "a9c757da8a843453cd29484bb09e3cbaeb943e8395059a12584d9d011f4e6fc7"
+        },
+        "nonvacuity": "The fixed certificate realizes index 6298 in the domain with a genuinely eligible least positive exponent 77742 and its corresponding prime 62753, so the disproof uses a defined sequence value.",
+        "preparer": "site-publication-b84fe8434cd06e09bd3853739c5f2e98c1645a2c",
+        "reviewer": "site-review-K8MPZ99d5pHB8DmshSbYgjDdXijQmQ1pXbIlH0KqyVY",
+        "source_sha256": "508e6519a93cee39d9c0eb04bcde51a67a5867c7c44f887a691b3e988cb4dfc4",
+        "target_digest": "90222d6376800bd988c7517b506dc86d1dc367d07ed76fb4614ce13db99f3ff0"
+      },
       "source": {
         "authors": [
           "Benoit Cloitre"
@@ -34,7 +58,7 @@
         "revision": "b84fe8434cd06e09bd3853739c5f2e98c1645a2c",
         "sha256": "508e6519a93cee39d9c0eb04bcde51a67a5867c7c44f887a691b3e988cb4dfc4"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "90222d6376800bd988c7517b506dc86d1dc367d07ed76fb4614ce13db99f3ff0"
     }
   }

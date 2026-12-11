@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For a positive integer $n$, let $a(n)$ be the least positive integer $k$ such that $n\\mid 2^k-k$.",
+      "id": "least-positive-witness",
+      "lean_fragment": "sInf {k : ℕ | 0 < k ∧ n ∣ 2 ^ k - k}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $p_n$ be the $n$th prime, with $p_1=2$.",
+      "id": "one-based-prime",
+      "lean_fragment": "Nat.nth Nat.Prime (n - 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$a(n)<p_n\\qquad\\text{for every integer }n>47.$$",
+      "id": "universal-strict-bound",
+      "lean_fragment": "∀ n : ℕ, 47 < n →\n    sInf {k : ℕ | 0 < k ∧ n ∣ 2 ^ k - k} < Nat.nth Nat.Prime (n - 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The Lean definition takes the infimum of the eligible positive exponents in $\\mathbb N$, so an empty set has infimum $0$. Existence of an eligible exponent for every index is a separate assertion.",
+      "id": "natural-infimum-convention",
+      "lean_fragment": "sInf {k : ℕ | 0 < k ∧ n ∣ 2 ^ k - k}",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-b84fe8434cd06e09bd3853739c5f2e98c1645a2c",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition expresses the universal bound using natural-number infimum and the zero-based prime enumeration adjusted by one. The registered Trureturing refutation supplies a counterexample at index 6298, with least exponent 77742 and prime 62753.",
+      "credit": "Benoit Cloitre posed the conjecture in OEIS A072872, dated July 28, 2002. Trureturing Blueprint Theorem 1.3 and its fixed Lean result record the subsequent formal refutation.",
+      "motivation": "The conjecture compares the least positive exponent in an elementary divisibility condition with the prime of the same index. It asks whether the prime gives a universal strict upper bound beyond index forty-seven.",
+      "statement": "For a positive integer $n$, let $a(n)$ be the least positive integer $k$ such that $n\\mid 2^k-k$. Let $p_n$ be the $n$th prime, with $p_1=2$. Does the following inequality hold?\n$$a(n)<p_n\\qquad\\text{for every integer }n>47.$$",
+      "title": "Cloitre’s prime upper-bound conjecture for OEIS A072872"
+    },
+    "zh": {
+      "contribution": "冻结命题通过自然数下确界表达最小正指数，并将从零开始的素数枚举调整为从一开始的编号。Trureturing 已登记的否证给出下标为6298的反例，其最小正指数为77742，第6298个素数为62753。",
+      "credit": "原猜想来自 Benoit Cloitre 于2002年7月28日登记的 OEIS A072872。Trureturing Blueprint 定理1.3及其固定 Lean 声明记录后续形式化否证。",
+      "motivation": "该猜想把满足二的幂减去指数这一整除条件的最小正指数，与同一下标的素数作比较，询问下标大于四十七时是否总有严格上界。",
+      "statement": "对正整数 $n$，令 $a(n)$ 为满足 $n\\mid 2^k-k$ 的最小正整数 $k$。令 $p_n$ 为第 $n$ 个素数，其中 $p_1=2$。下列不等式是否成立？\n$$\\text{对每个整数 }n>47,\\quad a(n)<p_n.$$",
+      "title": "Cloitre 关于 OEIS A072872 的素数上界猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-215933-46AF-CloitreA072872PrimeUpperBound",
+  "review_scope": {
+    "boundary_cases": "Forty-seven is excluded and forty-eight is included. The eligible exponent set excludes zero, the empty infimum is zero by convention and the strict bound excludes equality.",
+    "correspondence": {
+      "conclusion": "The proposition states the original strict upper bound universally and the known upstream result establishes its negation.",
+      "correspondence": "The complete body of the freeze agrees with the fixed upstream claim after unfolding the sequence definition. Natural subtraction has the ordinary difference value since two to a natural exponent is at least that exponent.",
+      "definitions": "The frozen target uses the infimum of positive natural exponents with the identical divisibility test, and the prime enumeration shifted from zero-based to one-based indexing.",
+      "hypotheses": "The index is a natural number greater than forty-seven, and eligible exponents are strictly positive natural numbers.",
+      "reviewer": "site-review-K8MPZ99d5pHB8DmshSbYgjDdXijQmQ1pXbIlH0KqyVY",
+      "scope": "The scope covers the original A072872 bound. The power-of-two identity is a separate declarative comment. The neighboring sequence definitions and a general existence claim are outside the recorded conjecture.",
+      "source_statement": "OEIS A072872 sequence name defines the least positive exponent satisfying the specified divisibility. In Comments Cloitre conjectures that its value at every index above forty-seven is strictly less than the corresponding prime."
+    },
+    "dependencies": "The frozen proposition imports Mathlib natural modular arithmetic, prime enumeration and prime norm-number support. The disproof is separately recorded at the fixed Trureturing revision and awaits topic CI.",
+    "domains": "Indices and exponents are natural numbers, and the outer guard ensures that every admissible index is positive. The right-hand prime enumeration is one-based after the shift.",
+    "nonvacuity": "The fixed certificate realizes index 6298 in the domain with a genuinely eligible least positive exponent 77742 and its corresponding prime 62753, so the disproof uses a defined sequence value.",
+    "preparer": "site-publication-b84fe8434cd06e09bd3853739c5f2e98c1645a2c",
+    "reviewer": "site-review-K8MPZ99d5pHB8DmshSbYgjDdXijQmQ1pXbIlH0KqyVY",
+    "source_sha256": "508e6519a93cee39d9c0eb04bcde51a67a5867c7c44f887a691b3e988cb4dfc4",
+    "target_digest": "90222d6376800bd988c7517b506dc86d1dc367d07ed76fb4614ce13db99f3ff0"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Benoit Cloitre"
+    ],
+    "locator": "OEIS A072872, Comments, July 28, 2002. See the sequence name for the definition.",
+    "path": "README.md",
+    "prior_credit": "Benoit Cloitre posed the original conjecture in OEIS A072872. Trureturing Blueprint, Theorem 1.3, records the formal refutation.",
+    "revision": "b84fe8434cd06e09bd3853739c5f2e98c1645a2c",
+    "sha256": "508e6519a93cee39d9c0eb04bcde51a67a5867c7c44f887a691b3e988cb4dfc4"
+  },
+  "source_digest": "508e6519a93cee39d9c0eb04bcde51a67a5867c7c44f887a691b3e988cb4dfc4",
+  "sources": {
+    "README.md": {
+      "sha256": "508e6519a93cee39d9c0eb04bcde51a67a5867c7c44f887a691b3e988cb4dfc4"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Nat.ModEq\nimport Mathlib.Data.Nat.Prime.Nth\nimport Mathlib.Tactic.NormNum.Prime\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 47 < n →\n    sInf {k : ℕ | 0 < k ∧ n ∣ 2 ^ k - k} < Nat.nth Nat.Prime (n - 1)\n",
+    "state": "preparing",
+    "target_digest": "90222d6376800bd988c7517b506dc86d1dc367d07ed76fb4614ce13db99f3ff0"
+  },
+  "target_id": "proposition"
+}
